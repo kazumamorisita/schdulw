@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スケジュール管理システム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>スケジュール管理</h1>
+            <div class="mobile-nav" id="mobileNav">
+                <button id="showCalendarBtn" class="mobile-nav-btn">📅 カレンダー</button>
+                <button id="showScheduleBtn" class="mobile-nav-btn active">📋 予定</button>
+                <button id="showTodoBtn" class="mobile-nav-btn">✓ ToDo</button>
+                <button id="showSettingsBtn" class="mobile-nav-btn">⚙️ 設定</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="calendar-container" id="calendarContainer">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="nav-btn">&lt;</button>
+                    <h2 id="currentMonth"></h2>
+                    <button id="nextMonth" class="nav-btn">&gt;</button>
+                </div>
+                
+                <div class="calendar">
+                    <div class="weekdays">
+                        <div class="weekday">月</div>
+                        <div class="weekday">火</div>
+                        <div class="weekday">水</div>
+                        <div class="weekday">木</div>
+                        <div class="weekday">金</div>
+                        <div class="weekday">土</div>
+                        <div class="weekday">日</div>
+                    </div>
+                    <div id="calendarDays" class="days"></div>
+                </div>
+            </div>
+            
+            <div class="schedule-panel" id="schedulePanel">
+                <div class="schedule-header">
+                    <h3>選択された日のスケジュール</h3>
+                    <div class="view-toggle">
+                        <button id="listView" class="view-btn active">リスト表示</button>
+                        <button id="verticalView" class="view-btn">バーチカル表示</button>
+                    </div>
+                </div>
+                <div id="selectedDate">日付を選択してください</div>
+                
+                <!-- リスト表示 -->
+                <div id="listViewPanel" class="view-panel active">
+                    <div id="scheduleList" class="schedule-list"></div>
+                    <div class="add-schedule">
+                        <input type="text" id="scheduleInput" placeholder="新しいスケジュールを入力">
+                        <button id="addSchedule">追加</button>
+                    </div>
+                </div>
+                
+                <!-- バーチカル表示 -->
+                <div id="verticalViewPanel" class="view-panel">
+                    <div class="time-schedule-container">
+                        <div class="time-slots" id="timeSlots"></div>
+                    </div>
+                    <div class="add-time-schedule">
+                        <div class="time-inputs">
+                            <select id="startHour"></select>
+                            <span>:</span>
+                            <select id="startMinute"></select>
+                            <span>〜</span>
+                            <select id="endHour"></select>
+                            <span>:</span>
+                            <select id="endMinute"></select>
+                        </div>
+                        <input type="text" id="timeScheduleInput" placeholder="予定を入力">
+                        <div class="schedule-extras">
+                            <div class="memo-section">
+                                <textarea id="memoInput" placeholder="メモ（任意）" rows="3"></textarea>
+                            </div>
+                            <div class="job-label-section">
+                                <label for="jobLabelSelect">バイトラベル（任意）</label>
+                                <select id="jobLabelSelect">
+                                    <option value="">ラベルなし</option>
+                                </select>
+                                <div id="classCountSection" class="class-count-section" style="display: none;">
+                                    <label for="classCount">コマ数</label>
+                                    <input type="number" id="classCount" class="form-control" min="1" value="1">
+                                </div>
+                                <button type="button" id="manageLabelsBtn" class="manage-btn">⚙️ ラベル管理</button>
+                            </div>
+                            <div class="image-section">
+                                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                                <button type="button" id="addImageBtn" class="image-btn">📷 画像追加</button>
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+                        </div>
+                        <button id="addTimeSchedule">追加</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ToDoリストパネル -->
+            <div class="todo-panel" id="todoPanel">
+                <div class="todo-header">
+                    <h3>ToDoリスト</h3>
+                </div>
+                <div class="todo-add-section">
+                    <div class="todo-input-group">
+                        <input type="text" id="todoInput" class="form-control" placeholder="ToDoを入力...">
+                        <input type="date" id="todoDate" class="form-control">
+                        <button id="addTodoBtn" class="btn-save">追加</button>
+                    </div>
+                </div>
+                <div class="todo-list" id="todoList">
+                    <!-- ToDoアイテムがここに追加されます -->
+                </div>
+            </div>
+            
+            <!-- 設定パネル -->
+            <div class="settings-panel" id="settingsPanel">
+                <div class="settings-header">
+                    <h3>設定</h3>
+                    <button id="closeSettingsBtn" class="close-settings-btn">&times;</button>
+                </div>
+                <div class="settings-navigation">
+                    <button id="settingsToCalendar" class="settings-nav-btn">📅 カレンダー</button>
+                    <button id="settingsToSchedule" class="settings-nav-btn">📋 予定</button>
+                    <button id="settingsToTodo" class="settings-nav-btn">✅ ToDo</button>
+                </div>
+                <div class="settings-section">
+                    <h4>通知設定</h4>
+                    <div class="notification-settings">
+                        <div class="setting-group">
+                            <label class="setting-label">
+                                <input type="checkbox" id="enableNotifications" class="setting-checkbox">
+                                <span>ブラウザ通知を有効にする</span>
+                            </label>
+                        </div>
+                        <div class="setting-group" id="notificationOptions" style="display: none;">
+                            <div class="setting-item">
+                                <label for="reminderTime">予定リマインダー</label>
+                                <select id="reminderTime" class="form-control">
+                                    <option value="5">5分前</option>
+                                    <option value="15" selected>15分前</option>
+                                    <option value="30">30分前</option>
+                                    <option value="60">1時間前</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="todoNotifications" class="setting-checkbox" checked>
+                                    <span>ToDo期限通知</span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="salaryNotifications" class="setting-checkbox" checked>
+                                    <span>給料支給日通知</span>
+                                </label>
+                            </div>
+                            <button id="testNotification" class="test-btn">🔔 テスト通知</button>
+                        </div>
+                    </div>
+                    <p class="settings-description">
+                        予定やToDoのリマインダーをブラウザ通知で受け取れます。
+                    </p>
+                </div>
+                <div class="settings-section">
+                    <h4>データ管理</h4>
+                    <div class="data-management">
+                        <button id="exportData" class="data-btn export-btn">📤 エクスポート</button>
+                        <button id="importData" class="data-btn import-btn">📥 インポート</button>
+                        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                    </div>
+                    <p class="settings-description">
+                        スケジュール、ToDo、バイトラベルのすべてのデータをJSON形式でバックアップ・復元できます。
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 予定編集モーダル -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">予定の詳細</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-time-display">
+                    <span id="modalTimeRange"></span>
+                </div>
+                <div class="edit-form">
+                    <div class="form-group">
+                        <label>予定名</label>
+                        <input type="text" id="editTitle" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>時間</label>
+                        <div class="time-inputs">
+                            <select id="editStartHour"></select>
+                            <span>:</span>
+                            <select id="editStartMinute"></select>
+                            <span>〜</span>
+                            <select id="editEndHour"></select>
+                            <span>:</span>
+                            <select id="editEndMinute"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>メモ</label>
+                        <textarea id="editMemo" rows="4" class="form-control" placeholder="メモを入力してください"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>バイトラベル</label>
+                        <select id="editJobLabelSelect" class="form-control">
+                            <option value="">ラベルなし</option>
+                        </select>
+                        <div id="editClassCountSection" class="class-count-section" style="display: none;">
+                            <label for="editClassCount">コマ数</label>
+                            <input type="number" id="editClassCount" class="form-control" min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>画像</label>
+                        <div class="image-controls">
+                            <input type="file" id="editImageInput" accept="image/*" style="display: none;">
+                            <button type="button" id="editAddImageBtn" class="image-btn">📷 画像を変更</button>
+                            <button type="button" id="removeImageBtn" class="image-btn remove-btn">🗑️ 画像を削除</button>
+                        </div>
+                        <div id="editImagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSchedule" class="btn-save">保存</button>
+                <button id="deleteScheduleModal" class="btn-delete">削除</button>
+                <button id="cancelEdit" class="btn-cancel">キャンセル</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 画像拡大表示モーダル -->
+    <div id="imageModal" class="image-modal">
+        <div class="image-modal-content">
+            <span class="image-close">&times;</span>
+            <img id="expandedImage" class="expanded-image" alt="拡大画像">
+            <div class="image-navigation">
+                <button id="prevImageBtn" class="nav-image-btn">&lt;</button>
+                <span id="imageCounter"></span>
+                <button id="nextImageBtn" class="nav-image-btn">&gt;</button>
+            </div>
+            <div class="image-info">
+                <span id="imageName"></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- バイトラベル管理モーダル -->
+    <div id="jobLabelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>バイトラベル管理</h3>
+                <span class="close-label">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="label-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ラベル名</label>
+                            <input type="text" id="labelName" class="form-control" placeholder="例：コンビニバイト">
+                        </div>
+                        <div class="form-group">
+                            <label>計算方式</label>
+                            <select id="salaryType" class="form-control">
+                                <option value="hourly">時給制</option>
+                                <option value="class">コマ制（授業）</option>
+                                <option value="admin">事務制</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 時給制の設定 -->
+                    <div id="hourlySettings" class="salary-settings">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>時給（円）</label>
+                                <input type="number" id="hourlyWage" class="form-control" placeholder="1000">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- コマ制の設定 -->
+                    <div id="classSettings" class="salary-settings" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>コマ給（円）</label>
+                                <input type="number" id="classWage" class="form-control" placeholder="1520">
+                            </div>
+                            <div class="form-group">
+                                <label>事務時給（円）</label>
+                                <input type="number" id="adminHourlyWage" class="form-control" placeholder="1140">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事務制の設定 -->
+                    <div id="adminSettings" class="salary-settings" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>事務時給（円）</label>
+                                <input type="number" id="adminWage" class="form-control" placeholder="1140">
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>支給日</label>
+                            <select id="paymentDay" class="form-control">
+                                <option value="">-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>給料期間</label>
+                            <select id="payPeriod" class="form-control">
+                                <option value="monthly">月末締め</option>
+                                <option value="15th">毎月15日締め</option>
+                                <option value="weekly">週末締め</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="addLabelBtn" class="btn-save">ラベル追加</button>
+                </div>
+                
+                <div class="labels-list">
+                    <h4>登録済みラベル</h4>
+                    <div id="labelsList"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="closeLabelModal" class="btn-cancel">閉じる</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 分割されたJavaScriptファイルの読み込み -->
+    <script src="js/Utils.js"></script>
+    <script src="js/MobileManager.js"></script>
+    <script src="js/TodoManager.js"></script>
+    <script src="js/ImageManager.js"></script>
+    <script src="js/JobLabelManager.js"></script>
+    <script src="js/ScheduleManager.js"></script>
+    <script src="js/DataManager.js"></script>
+    <script src="js/NotificationManager.js"></script>
+    <script src="js/EventManager.js"></script>
+    <script src="js/Calendar.js"></script>
+</body>
+</html>

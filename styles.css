@@ -1,0 +1,1784 @@
+/* リセットCSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ヘッダー */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #2c3e50;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+/* データ管理ボタン */
+.data-management {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.data-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.data-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.export-btn {
+    background: #27ae60;
+}
+
+.export-btn:hover {
+    background: #229954;
+}
+
+.import-btn {
+    background: #e74c3c;
+}
+
+.import-btn:hover {
+    background: #c0392b;
+}
+
+/* 設定パネル */
+.settings-panel {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    display: none;
+}
+
+/* PC表示時の設定パネル */
+@media (min-width: 769px) {
+    .settings-panel {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 300px;
+        height: calc(100vh - 40px);
+        overflow-y: auto;
+        z-index: 1000;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+    }
+
+    /* PC表示時にメインコンテンツとの距離を確保 */
+    .main-container.settings-open {
+        padding-right: 320px;
+    }
+    
+    /* PC表示時のナビゲーションスタイル */
+    .mobile-nav.pc-nav {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        width: auto;
+        height: auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ddd;
+        z-index: 1000;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .mobile-nav.pc-nav .mobile-nav-btn {
+        background: #f8f9fa;
+        color: #2c3e50;
+        border: 1px solid #e9ecef;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+    
+    .mobile-nav.pc-nav .mobile-nav-btn:hover {
+        background: #e9ecef;
+        border-color: #bdc3c7;
+    }
+    
+    .mobile-nav.pc-nav .mobile-nav-btn.active {
+        background: #3498db;
+        color: white;
+        border-color: #3498db;
+    }
+}
+
+/* モバイル表示時の設定パネル */
+@media (max-width: 768px) {
+    .settings-panel {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        bottom: 60px;
+        width: auto;
+        height: auto;
+        z-index: 100;
+    }
+}
+
+.settings-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.settings-header h3 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin: 0;
+    flex: 1;
+}
+
+.close-settings-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.close-settings-btn:hover {
+    background: #c0392b;
+}
+
+.settings-navigation {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-nav-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    text-align: left;
+}
+
+.settings-nav-btn:hover {
+    background: #2980b9;
+}
+
+/* モバイル表示では設定ナビゲーションを非表示 */
+@media (max-width: 768px) {
+    .settings-navigation {
+        display: none;
+    }
+}
+
+.settings-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.notification-settings {
+    margin-bottom: 15px;
+}
+
+.setting-group {
+    margin-bottom: 15px;
+}
+
+.setting-item {
+    margin-bottom: 12px;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+.setting-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #3498db;
+}
+
+.test-btn {
+    background: #f39c12;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.test-btn:hover {
+    background: #e67e22;
+}
+
+#notificationOptions {
+    margin-left: 26px;
+    padding-left: 15px;
+    border-left: 2px solid #3498db;
+    margin-top: 10px;
+}
+
+.settings-section h4 {
+    color: #34495e;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+.settings-description {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* スマホ用ナビゲーション */
+.mobile-nav {
+    display: none;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.mobile-nav-btn {
+    background: #ecf0f1;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #2c3e50;
+}
+
+.mobile-nav-btn.active {
+    background: #3498db;
+    color: white;
+}
+
+.mobile-nav-btn:hover:not(.active) {
+    background: #d5dbdb;
+}
+
+/* メインコンテンツ */
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* カレンダーコンテナ */
+.calendar-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+}
+
+/* カレンダーヘッダー */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.nav-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #2980b9;
+}
+
+/* カレンダー */
+.calendar {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.weekday {
+    padding: 15px 5px;
+    text-align: center;
+    background: #34495e;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: white;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 2px;
+    overflow: hidden;
+    min-height: 80px;
+    max-width: 100%;
+}
+
+.day-number {
+    font-size: 14px;
+    margin-bottom: 2px;
+    flex-shrink: 0;
+}
+
+.day-schedules {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.mini-schedule {
+    background: #3498db;
+    color: white;
+    font-size: 9px;
+    padding: 1px 3px;
+    margin: 0;
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    max-width: calc(100% - 2px);
+    width: calc(100% - 2px);
+    box-sizing: border-box;
+    display: block;
+}
+
+.mini-schedule.has-time {
+    background: #e74c3c;
+}
+
+.mini-schedule.has-extras {
+    border-left: 2px solid #f39c12;
+}
+
+.mini-schedule.todo-mini {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border-left: 3px solid #2c3e50;
+}
+
+.mini-schedule.todo-mini.completed {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.mini-schedule.todo-mini:hover {
+    background: linear-gradient(135deg, #2980b9, #1f6391);
+}
+
+.mini-schedule.todo-mini.completed:hover {
+    background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+}
+
+.day:hover {
+    background: #ecf0f1;
+}
+
+.day.other-month {
+    color: #bdc3c7;
+    background: #f8f9fa;
+}
+
+.day.today {
+    background: #e74c3c;
+    color: white;
+    font-weight: bold;
+}
+
+.day.today .day-number {
+    color: white;
+}
+
+.day.today .mini-schedule {
+    background: rgba(255, 255, 255, 0.9);
+    color: #e74c3c;
+}
+
+.day.selected {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.day.selected .day-number {
+    color: white;
+}
+
+.day.selected .mini-schedule {
+    background: rgba(255, 255, 255, 0.9);
+    color: #3498db;
+}
+
+.day.has-schedule {
+    border-left: 4px solid #f39c12;
+}
+
+/* スケジュールパネル */
+.schedule-panel {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.schedule-panel h3 {
+    color: #2c3e50;
+    font-size: 1.4em;
+    margin: 0;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 5px;
+}
+
+.view-btn {
+    background: #ecf0f1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.view-btn.active {
+    background: #3498db;
+    color: white;
+}
+
+.view-btn:hover:not(.active) {
+    background: #d5dbdb;
+}
+
+.view-panel {
+    display: none;
+}
+
+.view-panel.active {
+    display: block;
+}
+
+#selectedDate {
+    background: #ecf0f1;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.schedule-list {
+    margin-bottom: 25px;
+    min-height: 200px;
+}
+
+.schedule-item {
+    background: #f8f9fa;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-text {
+    flex-grow: 1;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+.add-schedule {
+    display: flex;
+    gap: 10px;
+}
+
+#scheduleInput {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#scheduleInput:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+#addSchedule {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+#addSchedule:hover {
+    background: #229954;
+}
+
+/* バーチカルビューのスタイル */
+.time-schedule-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.time-slots {
+    position: relative;
+    min-height: 1020px; /* 17時間 × 60px */
+    background: linear-gradient(to right, 
+        transparent 80px, 
+        #ecf0f1 80px, 
+        #ecf0f1 81px, 
+        transparent 81px
+    ),
+    linear-gradient(to bottom, 
+        transparent 59px, 
+        #ecf0f1 59px, 
+        #ecf0f1 60px, 
+        transparent 60px
+    );
+    background-size: 100% 100%, 100% 60px;
+}
+
+.time-slot {
+    position: relative;
+    height: 60px; /* 固定高さ */
+}
+
+.time-label {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 15px;
+    z-index: 25;
+    box-shadow: 0 3px 8px rgba(52, 152, 219, 0.4);
+    pointer-events: none;
+    min-width: 45px;
+    text-align: center;
+}
+
+.time-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.schedule-block {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 5;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-left: 85px;
+    margin-right: 8px;
+}
+
+.schedule-block:hover {
+    transform: translateX(2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    z-index: 6;
+}
+
+.schedule-block.has-extras {
+    border-left: 4px solid #f39c12;
+}
+
+.schedule-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.schedule-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100%;
+}
+
+.schedule-time {
+    font-size: 11px;
+    opacity: 0.9;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.schedule-title {
+    font-weight: 600;
+    line-height: 1.2;
+    word-wrap: break-word;
+}
+
+.schedule-indicators {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+    opacity: 0.8;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.indicator {
+    font-size: 12px;
+}
+
+.schedule-block .delete-time-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(231, 76, 60, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.schedule-block:hover .delete-time-btn {
+    display: block;
+}
+
+.schedule-block .delete-time-btn:hover {
+    background: #c0392b;
+}
+
+.add-time-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.time-inputs select {
+    padding: 8px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.time-inputs span {
+    font-weight: 500;
+    color: #7f8c8d;
+}
+
+#timeScheduleInput {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#timeScheduleInput:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+#addTimeSchedule {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+#addTimeSchedule:hover {
+    background: #229954;
+}
+
+/* メモと画像機能のスタイル */
+.schedule-extras {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #ecf0f1;
+}
+
+.memo-section {
+    margin-bottom: 15px;
+}
+
+#memoInput, .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+#memoInput:focus, .form-control:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.image-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.image-btn {
+    background: #9b59b6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+    align-self: flex-start;
+}
+
+.image-btn:hover {
+    background: #8e44ad;
+}
+
+.image-btn.remove-btn {
+    background: #e74c3c;
+}
+
+.image-btn.remove-btn:hover {
+    background: #c0392b;
+}
+
+/* バイトラベル機能のスタイル */
+.job-label-section {
+    margin-bottom: 15px;
+}
+
+.job-label-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+#jobLabelSelect, #editJobLabelSelect {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.manage-btn {
+    background: #9b59b6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.manage-btn:hover {
+    background: #8e44ad;
+}
+
+/* ラベル管理モーダル */
+.close-label {
+    color: #7f8c8d;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-label:hover {
+    color: #2c3e50;
+}
+
+.label-form {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.labels-list {
+    margin-bottom: 25px;
+}
+
+.labels-list h4 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.label-item {
+    background: white;
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label-info {
+    flex: 1;
+}
+
+.label-name {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.label-details {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.delete-label-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.delete-label-btn:hover {
+    background: #c0392b;
+}
+
+/* バイトラベル付きスケジュールのスタイル */
+.schedule-block.job-schedule {
+    border-left: 4px solid #27ae60;
+}
+
+.mini-schedule.job-schedule {
+    background: #27ae60;
+    position: relative;
+}
+
+.mini-schedule.job-schedule::after {
+    content: '💰';
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8px;
+}
+
+.job-indicator {
+    color: #27ae60;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.preview-item {
+    position: relative;
+    display: inline-block;
+}
+
+.preview-image {
+    max-width: 100px;
+    max-height: 100px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 2px solid #ecf0f1;
+    transition: all 0.3s ease;
+}
+
+.preview-image:hover {
+    border-color: #3498db;
+    transform: scale(1.05);
+}
+
+.remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-preview:hover {
+    background: #c0392b;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .mobile-nav {
+        display: flex;
+        justify-content: center;
+    }
+    
+    main {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .calendar-container {
+        order: 2;
+        display: none;
+    }
+    
+    .calendar-container.show {
+        display: block;
+    }
+    
+    .schedule-panel {
+        order: 1;
+        margin-bottom: 0;
+    }
+    
+    .schedule-panel.hide {
+        display: none;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .data-btn {
+        width: 160px;
+        justify-content: center;
+        padding: 10px 16px;
+    }
+    
+    .calendar-header h2 {
+        font-size: 1.5em;
+    }
+    
+    .weekday {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+    
+    .day {
+        font-size: 14px;
+        min-height: 60px;
+        padding: 2px 1px;
+    }
+
+    .day-number {
+        font-size: 13px;
+        margin-bottom: 1px;
+    }
+
+    .mini-schedule {
+        font-size: 8px;
+        padding: 1px 2px;
+        max-width: calc(100% - 1px);
+        width: calc(100% - 1px);
+    }
+    
+    /* スマホではバーチカルビューをデフォルトに */
+    .view-toggle {
+        order: -1;
+        margin-bottom: 15px;
+    }
+    
+    .view-btn {
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+    
+    /* モーダルのスマホ対応 */
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    
+    .image-modal-content {
+        max-width: 95%;
+        max-height: 85%;
+    }
+    
+    .expanded-image {
+        max-height: 70vh;
+    }
+}
+
+/* モーダルのスタイル */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #ecf0f1;
+    background: #f8f9fa;
+    border-radius: 10px 10px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.4em;
+}
+
+.close {
+    color: #7f8c8d;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #2c3e50;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.schedule-time-display {
+    background: #3498db;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.image-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 25px;
+    border-top: 1px solid #ecf0f1;
+    background: #f8f9fa;
+    border-radius: 0 0 10px 10px;
+}
+
+.btn-save {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-save:hover {
+    background: #229954;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+.btn-cancel {
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #7f8c8d;
+}
+
+/* 画像拡大表示モーダルのスタイル */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s ease;
+}
+
+.image-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+}
+
+.expanded-image {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.image-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    z-index: 2001;
+}
+
+.image-close:hover {
+    opacity: 0.7;
+}
+
+.image-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    color: white;
+}
+
+.nav-image-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.nav-image-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-image-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#imageCounter {
+    font-size: 16px;
+    font-weight: 500;
+    min-width: 80px;
+}
+
+.image-info {
+    margin-top: 15px;
+    color: white;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* プレビュー画像にクリック可能であることを示すスタイル */
+.preview-image {
+    max-width: 100px;
+    max-height: 100px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 2px solid #ecf0f1;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.preview-image:hover {
+    border-color: #3498db;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* コマ制給料システム用スタイル */
+.salary-settings {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #ecf0f1;
+}
+
+.class-count-section {
+    margin-top: 10px;
+    padding: 10px;
+    background: #e8f6ff;
+    border-radius: 6px;
+    border: 1px solid #3498db;
+}
+
+.class-count-section label {
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.class-count-section input {
+    width: 100px;
+    padding: 5px 8px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* ToDoリストパネルのスタイル */
+.todo-panel {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-left: 20px;
+    max-width: 400px;
+    min-width: 350px;
+    height: fit-content;
+    display: none;
+}
+
+.todo-header {
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.todo-header h3 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.todo-add-section {
+    margin-bottom: 20px;
+}
+
+.todo-input-group {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+}
+
+.todo-input-group input {
+    flex: 1;
+}
+
+.todo-input-group #todoDate {
+    max-width: 140px;
+}
+
+.todo-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.todo-item:hover {
+    background: #e9ecef;
+}
+
+.todo-item.completed {
+    background: #d5f4e6;
+    opacity: 0.7;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #3498db;
+    border-radius: 50%;
+    margin-right: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.todo-checkbox:hover {
+    background: #3498db;
+    color: white;
+}
+
+.todo-checkbox.checked {
+    background: #27ae60;
+    border-color: #27ae60;
+    color: white;
+}
+
+.todo-checkbox.checked:before {
+    content: '✓';
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-title {
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+}
+
+.todo-title.completed {
+    text-decoration: line-through;
+    color: #7f8c8d;
+}
+
+.todo-date {
+    font-size: 0.85em;
+    color: #7f8c8d;
+}
+
+.todo-date.overdue {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.todo-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.todo-delete:hover {
+    opacity: 1;
+}
+
+/* スケジュールリストのToDo関連スタイル */
+.schedule-item.todo {
+    border-left: 4px solid #3498db;
+}
+
+.schedule-item.todo.completed {
+    border-left-color: #27ae60;
+}
+
+.schedule-item .todo-checkbox-inline {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #3498db;
+    border-radius: 50%;
+    margin-right: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.schedule-item .todo-checkbox-inline:hover {
+    background: #3498db;
+    color: white;
+}
+
+.schedule-item .todo-checkbox-inline.checked {
+    background: #27ae60;
+    border-color: #27ae60;
+    color: white;
+}
+
+.schedule-item .todo-checkbox-inline.checked:before {
+    content: '✓';
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* モバイル表示での調整 */
+@media (max-width: 768px) {
+    .todo-panel {
+        margin-left: 0;
+        margin-top: 20px;
+        max-width: 100%;
+        min-width: 0;
+    }
+    
+    .todo-input-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .todo-input-group #todoDate {
+        max-width: 100%;
+    }
+    
+    .calendar-container {
+        padding: 15px;
+    }
+    
+    .days {
+        gap: 1px;
+    }
+}
+
+/* より小さいスマホ画面への対応 */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .calendar-container {
+        padding: 10px;
+    }
+    
+    .day {
+        min-height: 50px;
+        padding: 2px 1px;
+    }
+    
+    .day-number {
+        font-size: 12px;
+        margin-bottom: 1px;
+    }
+    
+    .mini-schedule {
+        font-size: 7px;
+        padding: 0px 2px;
+        line-height: 1.1;
+    }
+    
+    .weekday {
+        padding: 8px 3px;
+        font-size: 11px;
+    }
+}
+
+/* その他のスタイル */
+.class-count-section input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
